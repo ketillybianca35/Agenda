@@ -1,0 +1,50 @@
+<form>
+  <div>
+    <label for="nome">Nome</label>
+    <input type="text" id="nome" #nome required>
+  </div>
+
+  <div>
+    <label for="tipo">Tipo</label>
+    <select id="tipo" #tipo>
+      <option *ngFor="let t of tipos" [value]="t">{{ t }}</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="telefone">Telefone</label>
+    <input type="text" id="telefone" #telefone required>
+  </div>
+
+  <div>
+    <label for="email">Email</label>
+    <input type="email" id="email" #email required>
+  </div>
+
+  <div>
+    <label for="aniversario">Aniversário</label>
+    <input type="date" id="aniversario" #aniversario required>
+  </div>
+
+  <input type="button" value="Adicionar" 
+         (click)="adicionar(nome.value, tipo.value, telefone.value, email.value, aniversario.value)">
+</form>
+
+<hr>
+
+<table border="1">
+  <tr>
+    <th>Nome</th>
+    <th>Tipo</th>
+    <th>Telefone</th>
+    <th>Email</th>
+    <th>Aniversário</th>
+  </tr>
+  <tr *ngFor="let c of contatos">
+    <td>{{ contato.nome }}</td>
+    <td>{{ contato.tipo }}</td>
+    <td>{{ contato.telefone }}</td>
+    <td>{{ contato.email }}</td>
+    <td>{{ contato.aniversario }}</td>
+  </tr>
+</table>
